@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agro Futuro Sustentável</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8f5e9, #e3f2fd, #fff3e0);
+      color: #1b2a1b;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(90deg, #2e7d32, #1b5e20, #0d47a1);
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 32px;
+    }
+
+    /* CONTAINER */
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    /* CARDS */
+    .card {
+      width: 320px;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-verde { background: #c8e6c9; }
+    .card-azul { background: #bbdefb; }
+    .card-amarelo { background: #fff9c4; }
+    .card-roxo { background: #e1bee7; }
+    .card-verde2 { background: #dcedc8; }
+
+    /* BOTÃO */
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #2e7d32, #43a047);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+    /* SLIDERS */
+    input[type="range"] {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* BARRA */
+    .barra {
+      width: 100%;
+      height: 18px;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    #barraProgresso {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #4caf50, #8bc34a);
+      transition: 0.5s;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background: #263238;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <h1>🌱 Agro Forte, Futuro Sustentável</h1>
+    <p>🌍 Produção + Natureza = Equilíbrio para o futuro</p>
+  </header>
+
+  <main class="container">
+
+    <section class="card card-verde">
+      <h2>🌎 Sobre o Projeto</h2>
+      <p>
+        Agricultura moderna com tecnologia e sustentabilidade para preservar o futuro.
+      </p>
+    </section>
+
+    <section class="card card-azul">
+      <h2>🌾 Simulador</h2>
+
+      <label>🚜 Produção agrícola</label>
+      <input type="range" id="producao" min="0" max="100" value="50">
+
+      <label>🌳 Meio ambiente</label>
+      <input type="range" id="ambiente" min="0" max="100" value="50">
+
+      <button onclick="calcular()">⚡ Calcular equilíbrio</button>
+
+      <p id="resultado">Ajuste os valores</p>
+      <p id="mensagem"></p>
+    </section>
+
+    <section class="card card-amarelo">
+      <h2>📊 Indicador</h2>
+      <div class="barra">
+        <div id="barraProgresso"></div>
+      </div>
+      <p id="status">Sem análise</p>
+    </section>
+
+    <section class="card card-roxo">
+      <h2>💡 Dicas</h2>
+      <ul>
+        <li>🌱 Plantio sustentável</li>
+        <li>💧 Economizar água</li>
+        <li>🌳 Preservar florestas</li>
+        <li>🚜 Reduzir agrotóxicos</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    🌱 Projeto Agrinho 2026
+  </footer>
+
+  <script>
+    function calcular() {
+      let producao = document.getElementById("producao").value;
+      let ambiente = document.getElementById("ambiente").value;
+
+      let media = (parseInt(producao) + parseInt(ambiente)) / 2;
+
+      document.getElementById("barraProgresso").style.width = media + "%";
+      document.getElementById("status").innerText = "Sustentabilidade: " + media.toFixed(0) + "%";
+
+      if (media >= 70) {
+        document.getElementById("resultado").innerText = "🌱 Excelente equilíbrio!";
+        document.getElementById("mensagem").innerText = "Produção sustentável.";
+      } else if (media >= 40) {
+        document.getElementById("resultado").innerText = "⚠️ Equilíbrio médio";
+        document.getElementById("mensagem").innerText = "Pode melhorar.";
+      } else {
+        document.getElementById("resultado").innerText = "❌ Desequilíbrio";
+        document.getElementById("mensagem").innerText = "Risco ambiental.";
+      }
+    }
+  </script>
+
+</body>
+</html>
